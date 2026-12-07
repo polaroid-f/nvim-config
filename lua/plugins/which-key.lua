@@ -8,7 +8,7 @@ return{
 			preset = "helix", -- 可选 classic，modern，helix, false
 			spec = { -- 添加分组显示
 					--{ "<leader>t", group = " Neotree", icon = "" },
-					--{ "<leader>f", group = "文件查找", icon = "󰈞" },
+					{ "<leader>f", group = "文件查找", icon = "󰈞" },
 					--{ "<leader>t", group = "终端", icon = "" },
 					--{ "<leader><tab>", group = "标签栏", icon = "󰓩" },
 					--{ "<leader>H", group = " 帮助/历史", icon = "" },
