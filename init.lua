@@ -10,6 +10,26 @@ require("config.autocmd")
 require("config.keymap")
 require("config.lazy")
 
+-- treesitter 配置，为了简便直接写在 init.lua 中
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = {'c', 'java', 'python', 'cpp'},
+	callback = function()
+		vim.treesitter.start()
+	end,
+})
+
+-- 颜色配置
+--vim.api.nvim_set_hl(0, "@operator", {
+--	fg = "#bb70d2",
+--})
+--
+--vim.api.nvim_set_hl(0, "@punctuation.bracket", {
+--	fg = "#bb70d2",
+--})
+
+
+
+
 -- 暂时用不到的配置
 -- 关闭位置列表（location list）和快速修复列表窗口（quickfix list）
 -- 快捷键是 \x,用[[]] 包裹这是lua的长字符串语法，[[]]是lua提供的一种字符串定义方式
@@ -20,28 +40,4 @@ require("config.lazy")
 --  desc = "close qf and location list",
 -- })
 -- 但目前感觉没用，所以先不用
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
