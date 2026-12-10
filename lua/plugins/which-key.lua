@@ -20,7 +20,7 @@ return{
 					--{ "<leader>g", group = "Git操作", icon = "" },
 					--{ "<leader>h", group = "Git Hunk/信息", icon = "" },
 					--{ "<leader>m", group = "文件标记跳转", icon = "󰃀" },
-					--{ "<leader>q", group = "退出编辑器", icon = "󰩈" },
+					{ "<leader>h", group = "光标跳转", icon = "󰩈" },
 					--{ "<leader>x", group = "问题查看", icon = "" },
 					--{ "<leader>o", group = "专注面板", icon = "" },
 					--{ "<leader>p", group = " 文档内容预览(typ/md)", icon = "󰈈" },
