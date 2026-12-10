@@ -1,6 +1,16 @@
+--1. gd 跳转到变量定义，gD 跳转到声明处，gr 引用，gi 跳转到 implementation 处，gt 跳转到类型定义处
+--2. K 打开函数定义，<leader>k 打开函数参数签名信息
+--3. <leader>ca 查看当前位置可以执行的代码操作，<leader>cr 重命名变量
+--4. <leader>e 查看光标处的诊断信息，<leader>q 打开当前代码所有报错信息
+--5. [d 去上一个报错信息的地方，]d 去下一个报错信息处
 return{
 	{
 		"neovim/nvim-lspconfig",
+
+		--dependencies = { 
+		--	"saghen/blink.cmp"
+		--
+		--},
 
 		config = function()
 
