@@ -32,18 +32,47 @@ return{
 
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(ev)
-					local opts = { buffer = ev.buf }
+					
+					vim.keymap.set("n", "gd", vim.lsp.buf.definition, {buffer = ev.buf, desc = "Go to definition"})
+					vim.keymap.set("n", "gD", vim.lsp.buf.declaration, {buffer = ev.buf, desc = "Go to declaration"})
+					vim.keymap.set("n", "gr", vim.lsp.buf.references, {buffer = ev.buf, desc = "References"})
+					vim.keymap.set("n", "gi", vim.lsp.buf.implementation, {buffer = ev.buf, desc = "Implementation"})
+					vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, {buffer = ev.buf, desc = "Type definition"})
 
-					vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
+					-- 打开函数的对应文档
+					vim.keymap.set("n", "K",  vim.lsp.buf.hover, {buffer = ev.buf, desc = "Hover the document and information"})
+					-- 打开函数参数签名信息，了解函数需要传入哪些参数，以及每个参数类型和含义
+					vim.keymap.set("n", "<leader>k", vim.lsp.buf.signature_help, {buffer = ev.buf, desc = "Signature help"})
 
-					vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
+					-- 查看当前位置可以执行的代码操作，比如修复错误，补充缺失内容，优化代码等
+					vim.keymap.set({"n", "x"}, "<leader>ca", vim.lsp.buf.code_action, {buffer = ev.buf, desc = "code action"})
+					-- 重命名变量
+					vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, {buffer = ev.buf, desc = "rename variable"})
 
-					vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+					-- 显示光标处的报错信息
+					vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, {buffer = ev.buf, desc = "diagnostics info"})
+
+					-- 将当前文档所有报错信息送入 location list，再用 :lopen 即可打开
+					vim.keymap.set("n", "<leader>q", function()
+														vim.diagnostic.setloclist()
+														vim.cmd("lopen")
+													end,
+					{buffer = ev.buf, desc = "Open diagnostics list"})
+
+
+					vim.keymap.set("n", "[d", function()
+												vim.diagnostic.jump({ count = -1})
+											  end, 
+					{buffer = ev.buf, desc = "go to previous diagnostics"})
+
+					vim.keymap.set("n", "]d", function()
+												vim.diagnostic.jump({ count = 1})
+											  end,  
+					{buffer = ev.buf, desc = "go to next diagnostics"})
 				end,
 			})
+			
 
 		end,
-
-
 	}
 }
