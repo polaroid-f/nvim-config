@@ -10,7 +10,7 @@ return{
 
 		'akinsho/bufferline.nvim', 
 		version = "*",  -- 最新版
-		lazy = false,
+		event = {"BufReadPre", "BufNewFile"},
 		dependencies = {'nvim-tree/nvim-web-devicons'},
 
 		-- require("bufferline").setup{},
