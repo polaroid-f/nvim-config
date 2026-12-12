@@ -46,6 +46,21 @@ return{
 				end,
 				desc = "Telescope help tags",
 			},
+			
+			{	"<leader>fs",
+				function()
+					require("telescope.builtin").lsp_document_symbols()
+				end,
+				desc = "lsp document symbols search",
+			},
+
+			{
+				"<leader>fr",
+				function()
+					require("telescope.builtin").oldfiles()
+				end,
+				desc = "search in old files",
+			},
 		}
 
 	}
