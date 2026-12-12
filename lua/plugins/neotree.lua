@@ -29,7 +29,7 @@ return {
     	  "MunifTanjim/nui.nvim",
     	  "nvim-tree/nvim-web-devicons", -- optional, but recommended
     	},
-    	lazy = false, -- neo-tree will lazily load itself
+    	-- lazy = false, -- neo-tree will lazily load itself
 
 		-- 打开文件树的快捷键
 		keys = {
