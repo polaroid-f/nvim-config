@@ -28,6 +28,7 @@ vim.api.nvim_create_autocmd('FileType', {
 --})
 
 
+
 -- python adapter
 require("dap-python").setup("D:/debugpy/debugpy/Scripts/python.exe")
 

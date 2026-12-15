@@ -31,13 +31,19 @@ return{
 			})
 
 			--java
-			vim.lsp.config("jls", {})
+			vim.lsp.config("jdtls", {
+				cmd = {
+					"python",
+					"D:/jdtls/jdt-language-server-1.64.0-202612071418/bin/jdtls",
+				},
+			})
+
 
 			-- 启用 lsp
 			vim.lsp.enable({
 				"basedpyright",
 				"clangd",
-				"jls",
+				"jdtls",
 			})
 
 			vim.api.nvim_create_autocmd("LspAttach", {
