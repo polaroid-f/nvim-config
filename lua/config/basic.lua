@@ -34,3 +34,6 @@ vim.opt.incsearch = true -- 增量搜索
 -- 开启鼠标支持
 vim.opt.mouse = "a"
 vim.opt.mousemoveevent = true
+
+-- 左侧标记栏始终保留
+vim.opt.signcolumn = "yes"
