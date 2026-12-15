@@ -2,6 +2,13 @@ return{
 	{
 		"mfussenegger/nvim-dap",
 
+		dependencies = {
+			{
+				"theHamsta/nvim-dap-virtual-text",
+			},
+
+		},
+
 		keys = {
 			{
 				"<F5>",
@@ -154,4 +161,14 @@ return{
 		},
 
 	},
+
+	-- dap-ui
+	{
+		"rcarriga/nvim-dap-ui",
+		dependencies = {
+			"mfussenegger/nvim-dap", 
+			"nvim-neotest/nvim-nio",
+		},	
+	},
+
 }
