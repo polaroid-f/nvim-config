@@ -29,7 +29,11 @@ return{
 
 				filetype = {
 					python = 'python -u "$file"',
-					java = 'java "$file"',
+					java = {
+						"cd $dir &&",
+						"javac $fileName &&",
+						"java $fileNameWithoutExt"
+					},
 					c = {
 						'cd "$dir";',
 						'gcc "$fileName" -o "$fileNameWithoutExt.exe";',
