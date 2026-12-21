@@ -31,6 +31,7 @@ return{
 			})
 
 			--java
+			-- java 对应语言服务器是手动下载的
 			vim.lsp.config("jdtls", {
 				cmd = {
 					"python",
