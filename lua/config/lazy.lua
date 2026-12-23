@@ -35,7 +35,7 @@ require("lazy").setup({
   -- automatically check for plugin updates
   checker = { 
 	enabled = true,
-	frequency = 43200,
+	frequency = 432000,
   },
   rocks = {ebabled = false}, -- 禁用 luarocks
 })
